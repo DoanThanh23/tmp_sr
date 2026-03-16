@@ -1,5 +1,5 @@
 import type { AxiosInstance } from 'axios';
-import { normalizeApiError } from '../../../../core/api/error';
+import { normalizeApiError } from '@core/api/error';
 import { fetchPosts } from '../../api/homeApi';
 import { Post } from '../../types';
 import { SetState, GetState } from '../types';

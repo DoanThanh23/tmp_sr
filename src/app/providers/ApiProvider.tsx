@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import type { AxiosInstance } from 'axios';
-import type { MiniAppHostBridge } from '../../bootstrap/bridge/types';
-import { createHttpClient } from '../../core/api/httpClient';
+import type { MiniAppHostBridge } from '@bootstrap/bridge/types';
+import { createHttpClient } from '@core/api/httpClient';
 
 type ApiContextValue = {
   http: AxiosInstance;

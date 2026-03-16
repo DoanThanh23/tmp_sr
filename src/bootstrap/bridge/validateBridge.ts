@@ -57,6 +57,9 @@ const bridgeDataSchema = z.object({
   theme: themeSchema,
   apiBaseUrl: z.string(),
 
+  // Plain string token — no async function needed
+  accessToken: z.string().optional(),
+
   locale: z.string().optional(),
   timezone: z.string().optional(),
 
@@ -65,8 +68,9 @@ const bridgeDataSchema = z.object({
 });
 
 /**
- * Validate data shape with Zod, validate functions with typeof checks
- * (works across Zod versions and is safer for RN runtime).
+ * Validates the bridge data shape with Zod.
+ * All required fields are plain JSON — safe to pass via ReactRootView initialProperties.
+ * onEvent is function-typed (standalone/dev only) so it is validated separately.
  */
 export function validateBridge(input: unknown): MiniAppHostBridge {
   const parsed = bridgeDataSchema.safeParse(input);
@@ -77,9 +81,6 @@ export function validateBridge(input: unknown): MiniAppHostBridge {
 
   const obj: any = input;
 
-  if (typeof obj.getAccessToken !== 'function') {
-    throw new Error('Invalid MiniAppHostBridge: getAccessToken must be a function');
-  }
   if (obj.onEvent != null && typeof obj.onEvent !== 'function') {
     throw new Error('Invalid MiniAppHostBridge: onEvent must be a function if provided');
   }

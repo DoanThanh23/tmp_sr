@@ -1,16 +1,15 @@
 import type { MiniAppHostBridge } from './types';
-import { defaultLightTheme } from '../../app/theme/tokens';
+import { defaultLightTheme } from '@app/theme/tokens';
 
 export const standaloneBridge: MiniAppHostBridge = {
   theme: defaultLightTheme,
   apiBaseUrl: 'https://jsonplaceholder.typicode.com',
-  getAccessToken: async () => null,
+  accessToken: '', // no real token needed in standalone/dev mode
 
   locale: 'en-US',
   timezone: 'Asia/Bangkok',
   onEvent: (name, payload) => {
-    // eslint-disable-next-line no-console
-    console.log('[MiniAppEvent]', name, payload);
+    console.log('[MiniAppEvent]', name, payload); // dev-only logging
   },
 
   hostVersion: 'standalone',

@@ -40,6 +40,11 @@ class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
 
   override func bundleURL() -> URL? {
 #if DEBUG
+    // When running on a real device, Metro is not on localhost — it's on the
+    // Mac's IP on the shared network. RCTBundleURLProvider reads the host from
+    // "RCT_METRO_HOST" env var if set, otherwise falls back to "localhost".
+    // You can override it here for device builds, or set it via Dev Settings on
+    // the device (Shake → Dev Settings → Debug server host & port for device).
     RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
 #else
     Bundle.main.url(forResource: "main", withExtension: "jsbundle")

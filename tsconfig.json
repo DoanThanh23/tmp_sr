@@ -13,6 +13,15 @@
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "types": ["react", "react-native"]
+    "types": ["react", "react-native", "jest"],
+    "baseUrl": ".",
+    "paths": {
+      "@app/*":       ["src/app/*"],
+      "@bootstrap/*": ["src/bootstrap/*"],
+      "@core/*":      ["src/core/*"],
+      "@features/*":  ["src/features/*"],
+      "@shared/*":    ["src/shared/*"],
+      "@host/*":      ["src/host/*"]
+    }
   }
 }

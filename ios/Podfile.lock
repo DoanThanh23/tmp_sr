@@ -30,7 +30,14 @@ PODS:
     - SocketRocket
     - SwiftyRSA (~> 1.7)
     - Yoga
+  - CryptoSwift (1.8.2)
   - DoubleConversion (1.1.6)
+  - dynamsoft-capture-vision-react-native (1.1.16):
+    - DynamsoftBarcodeReader (= 9.6.21)
+    - DynamsoftCameraEnhancer (= 2.3.22)
+    - React
+  - DynamsoftBarcodeReader (9.6.21)
+  - DynamsoftCameraEnhancer (2.3.22)
   - fast_float (8.0.0)
   - FBLazyVector (0.83.0)
   - fmt (11.0.2)
@@ -39,6 +46,8 @@ PODS:
     - hermes-engine/Pre-built (= 0.14.0)
   - hermes-engine/Pre-built (0.14.0)
   - JWTDecode (3.0.1)
+  - OkayCam (3.0.12):
+    - CryptoSwift (= 1.8.2)
   - RCT-Folly (2024.11.18.00):
     - boost
     - DoubleConversion
@@ -1923,6 +1932,13 @@ PODS:
     - React-RCTFBReactNativeSpec
     - ReactCommon/turbomodule/core
     - SocketRocket
+  - react-native-okaycam (3.0.3):
+    - CryptoSwift (= 1.8.2)
+    - OkayCam (= 3.0.12)
+    - React-Core
+    - React-RCTAppDelegate
+    - React-RCTFabric
+    - ReactCommon/turbomodule/core
   - react-native-safe-area-context (5.6.2):
     - boost
     - DoubleConversion
@@ -2845,6 +2861,7 @@ DEPENDENCIES:
   - boost (from `../node_modules/react-native/third-party-podspecs/boost.podspec`)
   - "callstack-repack (from `../node_modules/@callstack/repack`)"
   - DoubleConversion (from `../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec`)
+  - dynamsoft-capture-vision-react-native (from `../node_modules/dynamsoft-capture-vision-react-native`)
   - fast_float (from `../node_modules/react-native/third-party-podspecs/fast_float.podspec`)
   - FBLazyVector (from `../node_modules/react-native/Libraries/FBLazyVector`)
   - fmt (from `../node_modules/react-native/third-party-podspecs/fmt.podspec`)
@@ -2887,6 +2904,7 @@ DEPENDENCIES:
   - React-logger (from `../node_modules/react-native/ReactCommon/logger`)
   - React-Mapbuffer (from `../node_modules/react-native/ReactCommon`)
   - React-microtasksnativemodule (from `../node_modules/react-native/ReactCommon/react/nativemodule/microtasks`)
+  - react-native-okaycam (from `../node_modules/react-native-okaycam`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - React-NativeModulesApple (from `../node_modules/react-native/ReactCommon/react/nativemodule/core/platform/ios`)
   - React-networking (from `../node_modules/react-native/ReactCommon/react/networking`)
@@ -2930,7 +2948,11 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
+    - CryptoSwift
+    - DynamsoftBarcodeReader
+    - DynamsoftCameraEnhancer
     - JWTDecode
+    - OkayCam
     - SocketRocket
     - SwiftyRSA
 
@@ -2941,6 +2963,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@callstack/repack"
   DoubleConversion:
     :podspec: "../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec"
+  dynamsoft-capture-vision-react-native:
+    :path: "../node_modules/dynamsoft-capture-vision-react-native"
   fast_float:
     :podspec: "../node_modules/react-native/third-party-podspecs/fast_float.podspec"
   FBLazyVector:
@@ -3024,6 +3048,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon"
   React-microtasksnativemodule:
     :path: "../node_modules/react-native/ReactCommon/react/nativemodule/microtasks"
+  react-native-okaycam:
+    :path: "../node_modules/react-native-okaycam"
   react-native-safe-area-context:
     :path: "../node_modules/react-native-safe-area-context"
   React-NativeModulesApple:
@@ -3106,13 +3132,18 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
   callstack-repack: 9b9c330a874ee97e3a1a942a1bdac21873f5cdc9
+  CryptoSwift: c63a805d8bb5e5538e88af4e44bb537776af11ea
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
+  dynamsoft-capture-vision-react-native: 914e807f40dc6217307217b888d812fecd24e970
+  DynamsoftBarcodeReader: 7544bb56f3ea940003688355267e6e32ca999030
+  DynamsoftCameraEnhancer: 006f21e04f09b7f455b775fb6ec62d1a6aaa2f6a
   fast_float: b32c788ed9c6a8c584d114d0047beda9664e7cc6
   FBLazyVector: a293a88992c4c33f0aee184acab0b64a08ff9458
   fmt: a40bb5bd0294ea969aaaba240a927bd33d878cdd
   glog: 5683914934d5b6e4240e497e0f4a3b42d1854183
   hermes-engine: 5edd632b923687154aca996b53fa5f84e0ecb18b
   JWTDecode: 2eed97c2fa46ccaf3049a787004eedf0be474a87
+  OkayCam: f795589f904d2ae0f7d18ba9eb9a88db2760a730
   RCT-Folly: 846fda9475e61ec7bcbf8a3fe81edfcaeb090669
   RCTDeprecation: 2b70c6e3abe00396cefd8913efbf6a2db01a2b36
   RCTRequired: f3540eee8094231581d40c5c6d41b0f170237a81
@@ -3149,6 +3180,7 @@ SPEC CHECKSUMS:
   React-logger: 9e597cbeda7b8cc8aa8fb93860dade97190f69cc
   React-Mapbuffer: 20046c0447efaa7aace0b76085aa9bb35b0e8105
   React-microtasksnativemodule: 0e837de56519c92d8a2e3097717df9497feb33cb
+  react-native-okaycam: 359151e15596dc440cdc23b71c28043dd48ab821
   react-native-safe-area-context: c00143b4823773bba23f2f19f85663ae89ceb460
   React-NativeModulesApple: 1a378198515f8e825c5931a7613e98da69320cee
   React-networking: bfd1695ada5a57023006ce05823ac5391c3ce072
@@ -3191,6 +3223,6 @@ SPEC CHECKSUMS:
   SwiftyRSA: 8c6dd1ea7db1b8dc4fb517a202f88bb1354bc2c6
   Yoga: 6ca93c8c13f56baeec55eb608577619b17a4d64e
 
-PODFILE CHECKSUM: e238224102d65a3e29e5c5b7287342a1ce345ac6
+PODFILE CHECKSUM: 8ae3880139cdb315a560e0b744cade6dd8b16de7
 
 COCOAPODS: 1.16.2

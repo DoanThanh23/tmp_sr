@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { useTheme } from '../../app/providers/ThemeProvider';
+import { useTheme } from '@app/providers/ThemeProvider';
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   const theme = useTheme();

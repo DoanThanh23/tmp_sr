@@ -1,4 +1,4 @@
-import { ThemeTokens } from '../../../../bootstrap/bridge/types';
+import { ThemeTokens } from '@bootstrap/bridge/types';
 import type { SetState, GetState } from '../types';
 
 export type ThemeSlice = {

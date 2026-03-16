@@ -1,7 +1,7 @@
 buildscript {
     ext {
         buildToolsVersion = "36.0.0"
-        minSdkVersion = 24
+        minSdkVersion = 30
         compileSdkVersion = 36
         targetSdkVersion = 36
         ndkVersion = "27.1.12297006"
@@ -17,5 +17,18 @@ buildscript {
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
     }
 }
+
+allprojects {
+    repositories {
+        maven {
+            url "https://innov8tif-okaycam.firebaseapp.com"
+            content {
+                includeGroup "com.innov8tif.iad"
+                includeGroup "com.innov8tif.xendity"
+            }
+        }
+    }
+}
+
 
 apply plugin: "com.facebook.react.rootproject"
